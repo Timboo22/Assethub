@@ -1,0 +1,117 @@
+@startuml AssetHub_Woche7
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #FFFFFF
+hide empty members
+title AssetHub nach Woche 7 - Schnittstellen (Auszug)
+
+package "schnittstelle.rest" {
+  class AssetHubServer #E8F5E9 {
+    + {static} BASIS = "/api/assets"
+    + starten(port : int) : int
+    + stoppen()
+    - bearbeiten(ex : HttpExchange)
+    - anlegen(ex : HttpExchange)
+  }
+}
+package "schnittstelle.json" {
+  class AssetJson <<Hilfsklasse>> #E8F5E9 {
+    + {static} alsJson(a : Asset) : ObjectNode
+    + {static} alsJson(l : List<Asset>) : ArrayNode
+    + {static} ausJson(n : JsonNode) : Asset
+    + {static} lesen(text : String) : JsonNode
+  }
+}
+package "schnittstelle.csv" {
+  class CsvImporter #E8F5E9 {
+    + importieren(r : Reader) : ImportErgebnis
+  }
+  class CsvExporter #E8F5E9 {
+    + exportieren(l : List<Asset>, w : Writer)
+  }
+}
+package "schnittstelle.xml (AB 2)" {
+  class XmlImporter #FFE0B2 {
+    + importieren(in : InputStream) : ImportErgebnis
+  }
+  class XmlExporter #FFE0B2 {
+    + exportieren(l : List<Asset>, w : Writer)
+  }
+}
+package "schnittstelle" {
+  class CsvFormat <<Hilfsklasse>> #E8F5E9 {
+    + {static} maskieren(feld : String) : String
+    + {static} verbinden(f : List<String>) : String
+    + {static} zerlegen(zeile : String) : List<String>
+  }
+  class ImportErgebnis <<record>> #E8F5E9 {
+    importiert : List<Asset>
+    fehler : List<String>
+  }
+}
+package "service" {
+  class AssetHubFassade <<Facade>> {
+    + erfassen(zeile : String) : Asset
+    + erfassen(a : Asset) : Asset
+    + alleAssets() : List<Asset>
+    + findeAsset(inv : String) : Asset
+  }
+}
+package "factory" {
+  class AssetFactory <<Factory>> {
+    + {static} ausZeile(zeile : String) : Asset
+    + {static} ausWerten(t : AssetTyp, w : List<String>) : Asset
+    + {static} zuZeile(a : Asset) : String
+    + {static} werteVon(a : Asset) : List<String>
+    + {static} typVon(a : Asset) : AssetTyp
+  }
+  enum AssetTyp {
+    NOTEBOOK
+    MONITOR
+    DRUCKER
+    SERVER
+    + felder() : List<Feld>
+  }
+  class Feld <<record>> #E8F5E9 {
+    name : String
+    art : Feldart
+  }
+  enum Feldart #E8F5E9 {
+    TEXT
+    ZAHL
+    DATUM
+    WAHRHEITSWERT
+  }
+}
+class "HttpServer\n(JDK)" as HttpServer #EEEEEE
+class "ObjectMapper\n(Jackson)" as ObjectMapper #EEEEEE
+
+AssetHubServer --> AssetHubFassade : nur ueber\ndie Fassade
+AssetHubServer ..> AssetJson
+AssetHubServer ..> HttpServer
+AssetJson ..> ObjectMapper
+AssetJson ..> AssetFactory
+CsvImporter --> AssetHubFassade
+CsvImporter ..> ImportErgebnis
+XmlImporter --> AssetHubFassade
+XmlImporter ..> ImportErgebnis
+CsvExporter ..> AssetFactory
+XmlExporter ..> AssetFactory
+AssetHubFassade ..> AssetFactory
+AssetFactory ..> CsvFormat
+AssetFactory ..> AssetTyp
+AssetTyp *-- "*" Feld
+Feld --> Feldart
+
+legend bottom left
+  gruen = neu in Teil D
+  orange-hell = Arbeitsblatt 2
+  weiss = schon vorhanden
+  grau  = JDK / Bibliothek
+  Fassade, DAOs, Modell
+  wie in Woche 6
+endlegend
+@enduml

@@ -1,0 +1,20 @@
+@startuml W8_Debugging_Ablauf
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+title Vom Ticket zur Korrektur
+start
+:Ticket lesen\n(Symptom, Daten, Erwartung);
+:Fehler mit einem JUnit-Test **reproduzieren**;
+note right: Test ist ROT - sonst ist\ndas Symptom nicht verstanden
+:Fehlerstelle **eingrenzen**\n(Stacktrace, Breakpoint, bedingter Breakpoint);
+:Ursache **verstehen**\n(Variablen, Watches, Evaluate Expression);
+:**kleinste** Korrektur einbauen;
+if (neuer Test und alle alten Tests gruen?) then (ja)
+  :fertig - Aufraeumen erst danach\n(Refactoring mit Tests als Netz);
+  stop
+else (nein)
+  :Annahme war falsch -\nzurueck zum Eingrenzen;
+  detach
+endif
+@enduml

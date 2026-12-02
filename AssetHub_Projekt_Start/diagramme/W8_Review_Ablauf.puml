@@ -1,0 +1,17 @@
+@startuml W8_Review_Ablauf
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign left
+title Code-Review ohne Git: Ablauf zwischen zwei Teams
+participant "Team A\n(Autoren)" as A
+participant "Team B\n(Reviewer)" as B
+A -> A : alle Tests gruen,\nFile > Export Project > To ZIP
+A -> B : AssetHub_TeamA.zip\n(USB-Stick / Lernplattform)
+B -> B : File > Import Project > From ZIP,\nTests laufen lassen
+B -> B : Review nach Checkliste\n(30 Minuten, nur Statusbericht\nund was sich geaendert hat)
+B -> A : Review-Protokoll\n(Ort, Befund, Begruendung, Vorschlag)
+A -> A : jeden Befund beantworten:\nuebernommen / abgelehnt (mit Grund)
+A -> A : Befunde einarbeiten,\nnach jeder Aenderung Tests
+A -> B : kurze Rueckmeldung:\nwas wurde wie umgesetzt
+@enduml

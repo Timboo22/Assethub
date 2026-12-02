@@ -1,0 +1,80 @@
+@startuml AssetHub_Woche8
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #FFFFFF
+hide empty members
+title AssetHub nach Woche 8 - Statusbericht und AssetDao (Auszug)
+
+package "service" {
+  class Statusbericht #E8F5E9 {
+    ~ {static} GEBUEHR_JE_TAG : BigDecimal = 0.30
+    ~ {static} HOECHSTGEBUEHR : BigDecimal = 15.00
+    - bestand : List<Asset>
+    + Statusbericht(bestand : List<Asset>)
+    + erstellen(stichtag : LocalDate, vorlaufTage : int) : List<String>
+    - wartungenAnhaengen(z : List<String>, stichtag : LocalDate, vorlaufTage : int)
+    - ausleihenAnhaengen(z : List<String>, stichtag : LocalDate) : BigDecimal
+    ~ {static} gebuehrFuer(tage : long) : BigDecimal
+    - {static} wartungsText(stichtag : LocalDate, faellig : LocalDate) : String
+    - {static} geraetText(a : Asset) : String
+  }
+  class AssetHubFassade <<Facade>> {
+    - alleDaos : List<AssetDao<? extends Asset>>
+    + findeAsset(inv : String) : Asset
+    + alleAssets() : List<Asset>
+    + loeschen(inv : String)
+  }
+}
+package "model" {
+  abstract class Asset {
+    + getInventarnr() : String
+    + getBezeichnung() : String
+    + {static} euro(b : BigDecimal) : String
+  }
+  interface Wartbar {
+    + wartungsintervallInMonaten() : int
+    + letzteWartung() : LocalDate
+    + naechsteWartung() : LocalDate
+  }
+  interface Ausleihbar {
+    + aktuellerNutzer() : Optional<Mitarbeiter>
+    + rueckgabeDatum() : Optional<LocalDate>
+    + istUeberfaellig(stichtag : LocalDate) : boolean
+  }
+}
+package "dao (Z 1)" {
+  interface "AssetDao<T extends Asset>" as AssetDao #FFE0B2 {
+    + speichern(asset : T)
+    + findeNachInventarnr(inv : String) : T
+    + findeAlle() : List<T>
+    + loeschen(inv : String)
+  }
+  interface NotebookDao #FFE0B2
+  interface MonitorDao #FFE0B2
+  interface DruckerDao #FFE0B2
+}
+
+Statusbericht --> "*" Asset : bestand
+Statusbericht ..> Wartbar : Wartungsteil
+Statusbericht ..> Ausleihbar : Ausleihteil
+AssetDao <|-- NotebookDao : <<bind>> T = Notebook
+AssetDao <|-- MonitorDao : <<bind>> T = Monitor
+AssetDao <|-- DruckerDao : <<bind>> T = Drucker
+AssetHubFassade --> "3" AssetDao : alleDaos
+
+note right of Statusbericht
+  kennt keine Unterklasse
+  (Notebook, Drucker, Server ...)
+  mehr - nur Asset und die
+  Interfaces Wartbar/Ausleihbar
+end note
+
+legend bottom left
+  gruen = umgebaut in Teil D / AB 2 / AB 3
+  orange-hell = Zusatzaufgabe Z 1
+  weiss = schon vorhanden
+endlegend
+@enduml

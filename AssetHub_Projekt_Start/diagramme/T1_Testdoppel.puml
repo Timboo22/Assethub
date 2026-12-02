@@ -1,0 +1,38 @@
+@startuml T1_Testdoppel
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+hide empty members
+title Ein Interface - fuenf Implementierungen
+
+interface NotebookDao {
+  + speichern(n)
+  + findeNachInventarnr(inv) : Notebook
+  + findeAlle() : List<Notebook>
+  + loeschen(inv)
+}
+class JdbcNotebookDao <<echt>>
+class InMemoryNotebookDao <<Fake>>
+class AusfallenderNotebookDao <<Stub>>
+class NotebookDaoSpy <<Spy>> {
+  + getAufrufe() : List<String>
+}
+class "mock(NotebookDao.class)" as M <<Mock (Mockito)>>
+class AssetHubFassade {
+  - notebookDao : NotebookDao
+}
+
+JdbcNotebookDao ..|> NotebookDao
+InMemoryNotebookDao ..|> NotebookDao
+AusfallenderNotebookDao ..|> NotebookDao
+NotebookDaoSpy ..|> NotebookDao
+M ..|> NotebookDao
+AssetHubFassade --> NotebookDao : kennt nur\ndas Interface
+
+note bottom of JdbcNotebookDao : Betrieb: MySQL
+note bottom of InMemoryNotebookDao : funktioniert wirklich,\naber vereinfacht (Map)
+note bottom of AusfallenderNotebookDao : liefert feste Antworten\n(hier: immer Ausfall)
+note bottom of NotebookDaoSpy : merkt sich jeden Aufruf
+note bottom of M : zur Laufzeit erzeugt,\nprueft Aufrufe mit verify(...)
+@enduml

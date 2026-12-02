@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: AssetHub API
+  version: 0.9.0-SNAPSHOT
+  description: |
+    REST-Schnittstelle von AssetHub (LF 11a).
+
+    STARTVORLAGE fuer das Projekt Reservierung: Zwei Endpunkte aus Woche 7
+    sind als Beispiel beschrieben. Ihre Aufgabe: die Reservierungs-
+    Endpunkte ergaenzen (Sprint 2), so dass das Intranet-Team allein mit
+    dieser Datei arbeiten kann. Ansehen: Server starten, im Browser
+    http://localhost:8080/doku/ oeffnen.
+
+    Fehler kommen immer als JSON-Objekt mit `status` und `fehler`.
+servers:
+  - url: http://localhost:8080
+    description: AssetHub auf diesem Rechner
+tags:
+  - name: Geraete
+    description: Bestand lesen (Woche 7)
+  - name: Reservierungen
+    description: Geraete fuer einen Zeitraum vormerken (Projekt) - TODO
+
+paths:
+  /api/assets:
+    get:
+      tags: [Geraete]
+      summary: Alle Geraete
+      description: Sortiert nach Inventarnummer. Je nach Accept-Header als JSON, CSV oder XML.
+      operationId: alleGeraete
+      responses:
+        '200':
+          description: Liste aller Geraete
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Geraet'
+            text/csv:
+              schema:
+                type: string
+        '406':
+          $ref: '#/components/responses/Fehler'
+
+  /api/assets/{inventarnr}:
+    get:
+      tags: [Geraete]
+      summary: Ein Geraet
+      operationId: geraet
+      parameters:
+        - name: inventarnr
+          in: path
+          required: true
+          schema:
+            type: string
+            example: NB-200
+      responses:
+        '200':
+          description: Das Geraet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Geraet'
+        '404':
+          $ref: '#/components/responses/Fehler'
+
+  # TODO Sprint 2: /api/reservierungen ... hier ergaenzen
+
+components:
+  responses:
+    Fehler:
+      description: Fehler mit Beschreibung
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Fehler'
+
+  schemas:
+    Fehler:
+      type: object
+      required: [status, fehler]
+      properties:
+        status:
+          type: integer
+          example: 404
+        fehler:
+          type: string
+          example: Kein Asset mit Inventarnummer 'NB-999' gefunden.
+
+    Geraet:
+      type: object
+      description: |
+        Gemeinsame Felder aller Geraete. Je nach `typ` kommen weitere
+        Felder hinzu: NOTEBOOK ramGb, seriennummer, letzteWartung;
+        MONITOR zoll; DRUCKER tonerTyp, farbdruck, letzteWartung.
+      required: [typ, inventarnr, bezeichnung, kaufdatum, kaufpreis]
+      properties:
+        typ:
+          type: string
+          enum: [NOTEBOOK, MONITOR, DRUCKER, SERVER]
+        inventarnr:
+          type: string
+          example: NB-200
+        bezeichnung:
+          type: string
+          example: Lenovo ThinkPad T14
+        kaufdatum:
+          type: string
+          format: date
+        kaufpreis:
+          type: number
+          example: 1199.00
+        restwert:
+          type: number
+          readOnly: true
+        verfuegbar:
+          type: boolean
+          readOnly: true
+      additionalProperties: true

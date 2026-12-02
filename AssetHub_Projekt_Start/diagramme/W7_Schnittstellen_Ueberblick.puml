@@ -1,0 +1,26 @@
+@startuml W7_Schnittstellen_Ueberblick
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+title Ein Datenmodell - drei Darstellungen - eine REST-Schnittstelle
+
+actor "Buchhaltung\n(Excel)" as Excel
+actor "Altsystem\nAussenstelle" as Alt
+actor "Service-App\n/ Browser / curl" as App
+rectangle "AssetHub" {
+  component "CsvImporter /\nCsvExporter" as CSV
+  component "XmlImporter /\nXmlExporter (AB 2)" as XML
+  component "AssetHubServer\n(REST, JSON)" as REST
+  component "AssetHubFassade" as F
+  component "AssetFactory\n+ AssetTyp.felder()" as AF
+  database "DAO\n(MySQL oder\nArbeitsspeicher)" as DB
+}
+Excel <--> CSV : Datei\ninventar.csv
+Alt <--> XML : Datei\ninventar.xml
+App <--> REST : HTTP\nGET/POST/DELETE
+CSV --> F
+XML --> F
+REST --> F
+F --> AF
+F --> DB
+@enduml

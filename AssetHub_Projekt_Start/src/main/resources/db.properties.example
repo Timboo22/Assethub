@@ -1,0 +1,13 @@
+# Vorlage - kopieren nach db.properties und anpassen.
+# db.properties selbst steht in .gitignore und wird NIE committet.
+# Datenbank, Benutzer und Beispieldaten: sql/assethub_komplett.sql
+#
+# allowPublicKeyRetrieval=true: MySQL 8 meldet ohne SSL sonst beim ersten
+# Anmelden "Public Key Retrieval is not allowed" (nur auf localhost verwenden).
+db.url=jdbc:mysql://localhost:3306/assethub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.benutzer=assethub
+db.passwort=AssetHub2026!
+# jdbc = MySQL ueber JDBC, inmemory = Listen im Arbeitsspeicher (ohne DB)
+assethub.speicher=inmemory
+# true = jeder NotebookDao-Aufruf wird protokolliert (Decorator)
+assethub.protokoll=false

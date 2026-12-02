@@ -1,0 +1,15 @@
+LF 11a - Projekt "Reservierung von Geraeten" - Startprojekt
+===========================================================
+Stand: Musterloesung Woche 8 (134 Tests gruen), ergaenzt um
+
+  /doku/ und /openapi.yaml    API-Dokumentation mit Swagger UI
+                              (schnittstelle/rest/DokuHandler.java,
+                              src/main/resources/doku/, openapi.yaml)
+  src/main/resources/openapi.yaml   Startvorlage: zwei Endpunkte als Beispiel
+
+Ansehen: AssetHubW7Server starten (Run File), dann im Browser
+         http://localhost:8080/doku/
+"Try it out" schickt echte Anfragen an diesen Server.
+
+Alles Weitere steht im Kundenauftrag und im Projekthandbuch.
+Swagger UI 5.36.0: Apache License 2.0 (src/main/resources/doku/SWAGGER-UI-LICENSE.txt)

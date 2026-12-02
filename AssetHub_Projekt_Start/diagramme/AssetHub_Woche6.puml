@@ -1,0 +1,61 @@
+@startuml AssetHub_Woche6
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+hide empty members
+title AssetHub nach Woche 6 - Tests und Testdoppel (Auszug)
+
+class AssetHubFassadeTest <<Test>> #F4F8FC
+class DekoriererTest <<Test>> #F4F8FC
+
+class AssetHubFassade <<Facade>> {
+  + AssetHubFassade(nb, mo, dr)
+  + AssetHubFassade(f : DaoFactory)
+  + notebookAusleihen(inv, m, tage)
+  + beobachterAnmelden(b)
+}
+class SchreibgeschuetzterNotebookDao <<Decorator>>
+interface AusleihBeobachter
+class "ereignisse::add" as Liste <<Spy>> #F4F8FC
+
+interface NotebookDao
+class JdbcNotebookDao
+class InMemoryNotebookDao <<Fake>>
+class AusfallenderNotebookDao <<Stub>> #F4F8FC
+class NotebookDaoSpy <<Spy>> #F4F8FC
+
+AssetHubFassadeTest ..> AssetHubFassade : testet
+DekoriererTest ..> SchreibgeschuetzterNotebookDao : testet
+AssetHubFassadeTest ..> Liste
+AssetHubFassadeTest ..> AusfallenderNotebookDao
+AssetHubFassadeTest ..> InMemoryNotebookDao : ueber\nInMemoryDaoFactory
+DekoriererTest ..> NotebookDaoSpy
+
+AssetHubFassade --> NotebookDao
+AssetHubFassade --> AusleihBeobachter
+SchreibgeschuetzterNotebookDao --> NotebookDao : innen
+Liste ..|> AusleihBeobachter
+
+JdbcNotebookDao ..|> NotebookDao
+InMemoryNotebookDao ..|> NotebookDao
+AusfallenderNotebookDao ..|> NotebookDao
+NotebookDaoSpy ..|> NotebookDao
+
+note bottom of JdbcNotebookDao
+  wird in KEINEM Test
+  verwendet - kein Test
+  braucht MySQL
+end note
+
+legend right
+  hellblau = src/test/java
+  weitere Testklassen:
+  NotebookTest, RestwertTest,
+  AusleihenTest, WartungTest,
+  AssetFactoryTest,
+  MonitorAusleiheTest,
+  InventarberichtTest,
+  DekoriererMockitoTest
+endlegend
+@enduml

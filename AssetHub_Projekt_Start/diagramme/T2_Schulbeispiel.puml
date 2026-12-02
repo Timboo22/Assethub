@@ -1,0 +1,41 @@
+@startuml T2_Schulbeispiel
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+hide empty members
+title Schulbeispiel - Zeugnisdienst und seine Testdoppel
+
+class Notenrechner {
+  + {static} note(punkte : int) : int
+  + {static} bestanden(punkte : int) : boolean
+}
+interface PunkteQuelle {
+  + punkteFuer(azubiNr : String) : int
+}
+interface Benachrichtigung {
+  + wiederholungAnbieten(azubiNr : String, note : int)
+}
+class Zeugnisdienst {
+  + Zeugnisdienst(q : PunkteQuelle, b : Benachrichtigung)
+  + auswerten(azubiNr : String) : Ergebnis
+}
+class Ergebnis <<record>>
+class PunkteStub <<Stub>>
+class BenachrichtigungSpy <<Spy>> {
+  gesendet : List<String>
+}
+class ZeugnisdienstTest <<Test>>
+class NotenrechnerTest <<Test>>
+
+Zeugnisdienst --> PunkteQuelle
+Zeugnisdienst --> Benachrichtigung
+Zeugnisdienst ..> Notenrechner
+Zeugnisdienst ..> Ergebnis
+PunkteStub ..|> PunkteQuelle
+BenachrichtigungSpy ..|> Benachrichtigung
+ZeugnisdienstTest ..> Zeugnisdienst : testet
+ZeugnisdienstTest ..> PunkteStub
+ZeugnisdienstTest ..> BenachrichtigungSpy
+NotenrechnerTest ..> Notenrechner : testet
+@enduml

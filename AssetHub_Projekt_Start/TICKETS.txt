@@ -1,0 +1,24 @@
+AssetHub - Tickets der IT-Leitung zum Statusbericht (Woche 8)
+==============================================================
+Der Statusbericht (service/Statusbericht.java, Start: AssetHubW8Demo)
+wurde von einem Praktikanten gebaut. Die IT-Leitung meldet:
+
+Ticket 1 - Abbruch
+  AssetHubW8Demo bricht ab:
+    Exception in thread "main" java.util.NoSuchElementException: No value present
+        at java.base/java.util.Optional.get(Optional.java:143)
+        at de.musterschule.assethub.service.Statusbericht.erstellen(Statusbericht.java:62)
+        at AssetHubW8Demo.main(AssetHubW8Demo.java:38)
+
+Ticket 2 - Server fehlt
+  Der Server SV-500 steht nicht im Wartungsteil. Er wird alle 3 Monate
+  gewartet, zuletzt am 01.07.2026 - faellig war er also am 01.10.2026.
+
+Ticket 3 - Drucker fehlt
+  Der Drucker DR-402 (zuletzt gewartet 15.06.2026, alle 6 Monate) wird
+  am 15.12.2026 faellig. Im Bericht zum 15.11.2026 mit 30 Tagen Vorlauf
+  fehlt er.
+
+Ticket 4 - Summenzeile (Arbeitsblatt 2)
+  Die Buchhaltung meldet: "Summe Gebuehren: 34.199999999999996 EUR".
+  Erwartet: 34,20 EUR - wie in allen anderen Berichten.

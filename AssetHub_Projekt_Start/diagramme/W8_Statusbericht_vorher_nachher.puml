@@ -1,0 +1,48 @@
+@startuml W8_Statusbericht_vorher_nachher
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+hide empty members
+title Statusbericht: Abhaengigkeiten vorher und nachher
+
+package "vorher (Praktikant)" {
+  class "Statusbericht" as SV #FFCDD2 {
+    + l : List<Asset>
+    + erstellen(d : LocalDate, v : int) : List<String>
+  }
+  class "Notebook" as N1
+  class "Monitor" as M1
+  class "Drucker" as D1
+  class "Server" as S1 #EEEEEE
+  SV ..> N1 : instanceof\n+ plusMonths(12)
+  SV ..> D1 : instanceof\n+ plusMonths(6)
+  SV ..> M1 : instanceof
+  SV ..[#red]> S1 : fehlt!\n(Ticket 2)
+}
+package "nachher (Musterloesung)" {
+  class "Statusbericht" as SN #E8F5E9 {
+    - bestand : List<Asset>
+    + Statusbericht(bestand : List<Asset>)
+    + erstellen(stichtag : LocalDate, vorlaufTage : int) : List<String>
+  }
+  interface "Wartbar" as W2 {
+    + naechsteWartung() : LocalDate
+  }
+  interface "Ausleihbar" as A2 {
+    + istUeberfaellig(stichtag : LocalDate) : boolean
+  }
+  SN ..> W2
+  SN ..> A2
+  class "Notebook" as N2
+  class "Drucker" as D2
+  class "Server" as S2
+  class "Monitor" as M2
+  W2 <|.. N2
+  W2 <|.. D2
+  W2 <|.. S2
+  A2 <|.. N2
+  A2 <|.. M2
+}
+@enduml

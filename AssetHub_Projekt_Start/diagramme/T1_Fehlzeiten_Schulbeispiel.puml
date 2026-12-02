@@ -1,0 +1,24 @@
+@startuml T1_Fehlzeiten_Schulbeispiel
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontSize 12
+hide empty members
+title Schulbeispiel Fehlzeitenbericht: vorher und nachher
+class "Fehlzeitenbericht (Start)" as V #FFCDD2 {
+  + erstellen(z : List<String>) : List<String>
+}
+note right of V
+  eine Methode, Namen z, erg, m, s, t, x, k
+  20 als magische Zahl, doppelter Text
+  Fehler 1: " 4" ohne trim()
+  Fehler 2: put statt merge
+end note
+class "Fehlzeitenbericht (nach Teil B)" as N #E8F5E9 {
+  ~ {static} SCHWELLE_ANZEIGE : int = 20
+  + erstellen(zeilen : List<String>) : List<String>
+  - summiereUnentschuldigt(zeilen : List<String>) : Map<String, Integer>
+  - berichtszeile(name : String, stunden : int) : String
+}
+V -[hidden]down- N
+@enduml

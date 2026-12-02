@@ -1,0 +1,9 @@
+# AssetHub - Inventar der Musterfirma (Trennzeichen ; wie in Excel)
+# TYP;inventarnr;bezeichnung;kaufdatum;kaufpreis;typabhaengige Felder
+NOTEBOOK;NB-200;Lenovo ThinkPad T14;2024-03-01;1199.00;16;SN-T14-200;2025-03-01
+NOTEBOOK;NB-201;Dell Latitude 5440;2023-09-15;1099.00;32;SN-L54-201;2025-09-01
+NOTEBOOK;NB-202;"HP EliteBook 840; mit Dock";2025-02-10;1349.00;32;SN-HP-202;2026-02-10
+MONITOR;MO-300;Dell P2723DE;2022-05-10;329.00;27
+MONITOR;MO-301;"Samsung 32"" Curved";2024-11-04;389.00;32
+DRUCKER;DR-400;HP LaserJet M404;2021-11-02;289.00;CF259X;false;2026-03-15
+DRUCKER;DR-401;Brother MFC-L8900;2023-06-20;649.00;TN-423;true;2026-06-01
