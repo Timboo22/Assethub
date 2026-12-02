@@ -1,0 +1,334 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.5 Chrome/134.0.6998.205 Electron/35.3.0 Safari/537.36" version="27.0.5" pages="3">
+  <diagram name="Use-Case-Diagramm" id="Use-Ca">
+    <mxGraphModel dx="1226" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Us1" value="&lt;b&gt;Use-Case-Diagramm – Reservierung von Geräten (AssetHub)&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Us2" value="AssetHub – Reservierung" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;fontStyle=1;fontSize=14;spacingTop=6;" parent="1" vertex="1">
+          <mxGeometry x="300" y="70" width="640" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="Us3" value="Mitarbeiter:in" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="120" y="190" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Us4" value="Lagerist, CEO" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="300" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Us6" value="«System»&lt;br&gt;Intranet" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="80" y="400" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Us7" value="Gerät reservieren&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="350" y="140" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Us8" value="Reservierungsregeln prüfen" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="680" y="140" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Us9" value="Reservierung stornieren&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="350" y="270" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="-SWYy5OdmQTcPmVCncQx-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endArrow=none;startFill=0;" edge="1" parent="1" source="Us10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Us10" value="Abholung vermerken&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="580" y="330" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Us11" value="Reservierungen eines Geräts anzeigen&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="680" y="400" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Us12" value="Ausgabeliste für einen Tag anzeigen&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="680" y="510" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Us15" value="" style="endArrow=none;html=1;rounded=0;" parent="1" source="Us3" target="Us7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us16" value="" style="endArrow=none;html=1;rounded=0;" parent="1" source="Us3" target="Us9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us18" value="" style="endArrow=none;html=1;rounded=0;" parent="1" source="Us4" target="Us9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us20" value="" style="endArrow=none;html=1;rounded=0;" parent="1" source="Us4" target="Us11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us21" value="" style="endArrow=none;html=1;rounded=0;" parent="1" source="Us4" target="Us12" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us23" value="bedient über REST/JSON" style="endArrow=none;dashed=1;html=1;" parent="1" source="Us6" target="Us3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us24" value="«include»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;" parent="1" source="Us7" target="Us8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Us25" value="&lt;b&gt;Geklärte Regeln (V1):&lt;/b&gt;&lt;br&gt;• Dauer max. 14 Tage&lt;br&gt;• Beginn max. 60 Tage im Voraus&lt;br&gt;• max. 2 aktive Reservierungen je Mitarbeiter:in&lt;br&gt;• kein überlappender Zeitraum je Gerät&lt;br&gt;• ausgeliehenes Gerät: frühestens am Tag nach Rückgabedatum&lt;br&gt;• nicht abgeholt → verfällt am Folgetag&lt;br&gt;• Stornieren ohne Grund" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="960" y="90" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Us26" value="Reservierungen werden nie gelöscht, nur im Status geändert (Nachvollziehbarkeit)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="600" width="220" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Klassendiagramm" id="Klasse">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Kl1" value="&lt;b&gt;Klassendiagramm – Reservierung (neu = blau, vorhandenes AssetHub = grau)&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl2" value="«vorhanden»&lt;br&gt;&lt;b&gt;Mitarbeiter&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="230" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl3" value="- personalnummer : String&lt;br&gt;- name : String&lt;br&gt;- abteilung : String" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl2">
+          <mxGeometry x="0" y="40" width="230" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl4" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl2">
+          <mxGeometry x="0" y="102" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl5" value="+ getPersonalnummer() : String" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl2">
+          <mxGeometry x="0" y="110" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl6" value="«interface, vorhanden»&lt;br&gt;&lt;b&gt;Ausleihbar&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="90" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl7" value="+ rueckgabeDatum() : LocalDate&lt;br&gt;+ getInventarnr() : String" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl6">
+          <mxGeometry x="0" y="40" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl8" value="&lt;b&gt;Reservierung&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="90" width="300" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl9" value="- id : int&lt;br&gt;- zeitraum : Zeitraum&lt;br&gt;- status : ReservierungsStatus&lt;br&gt;- erstelltAm : LocalDate&lt;br&gt;- abgeholtAm : LocalDate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl8">
+          <mxGeometry x="0" y="26" width="300" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl10" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl8">
+          <mxGeometry x="0" y="124" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl11" value="+ stornieren() : void&lt;br&gt;+ abholen(heute : LocalDate) : void&lt;br&gt;+ verfallen() : void&lt;br&gt;+ istAktiv() : boolean&lt;br&gt;+ ueberschneidetSich(z : Zeitraum) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl8">
+          <mxGeometry x="0" y="132" width="300" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl12" value="&lt;b&gt;Zeitraum&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="440" width="300" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl13" value="- von : LocalDate&lt;br&gt;- bis : LocalDate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl12">
+          <mxGeometry x="0" y="26" width="300" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl14" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl12">
+          <mxGeometry x="0" y="70" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl15" value="+ Zeitraum(von, bis)  {von ≤ bis}&lt;br&gt;+ tage() : long&lt;br&gt;+ ueberschneidet(z : Zeitraum) : boolean&lt;br&gt;+ enthaelt(d : LocalDate) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl12">
+          <mxGeometry x="0" y="78" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl16" value="«enumeration»&lt;br&gt;&lt;b&gt;ReservierungsStatus&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="900" y="440" width="200" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl17" value="OFFEN&lt;br&gt;ABGEHOLT&lt;br&gt;STORNIERT&lt;br&gt;VERFALLEN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl16">
+          <mxGeometry x="0" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl18" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl16">
+          <mxGeometry x="0" y="120" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl19" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl16">
+          <mxGeometry x="0" y="128" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl20" value="&lt;b&gt;ReservierungService&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="640" width="540" height="302" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl21" value="- dao : ReservierungDao&lt;br&gt;- fassade : Fassade&lt;br&gt;- uhr : Clock&lt;br&gt;+ MAX_DAUER_TAGE : int = 14 {readOnly}&lt;br&gt;+ MAX_VORLAUF_TAGE : int = 60 {readOnly}&lt;br&gt;+ MAX_AKTIVE_JE_MITARBEITER : int = 2 {readOnly}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl20">
+          <mxGeometry x="0" y="26" width="540" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl22" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl20">
+          <mxGeometry x="0" y="142" width="540" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl23" value="+ reservieren(personalnr : String, inventarnr : String, z : Zeitraum) : Reservierung&lt;br&gt;+ stornieren(id : int) : Reservierung&lt;br&gt;+ abholen(id : int) : Reservierung&lt;br&gt;+ verfalleneFreigeben() : int&lt;br&gt;+ reservierungenZuGeraet(inventarnr : String) : List&amp;lt;Reservierung&amp;gt;&lt;br&gt;+ reservierungenZuMitarbeiter(personalnr : String) : List&amp;lt;Reservierung&amp;gt;&lt;br&gt;+ ausgabeliste(tag : LocalDate) : List&amp;lt;Reservierung&amp;gt;&lt;br&gt;- pruefeRegeln(m, g, z) : void" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl20">
+          <mxGeometry x="0" y="150" width="540" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl24" value="«interface»&lt;br&gt;&lt;b&gt;ReservierungDao&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="660" y="760" width="420" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl25" value="+ speichern(r : Reservierung) : Reservierung&lt;br&gt;+ aktualisieren(r : Reservierung) : void&lt;br&gt;+ findeNachId(id : int) : Optional&amp;lt;Reservierung&amp;gt;&lt;br&gt;+ findeNachGeraet(inventarnr : String) : List&amp;lt;Reservierung&amp;gt;&lt;br&gt;+ findeNachMitarbeiter(personalnr : String) : List&amp;lt;Reservierung&amp;gt;&lt;br&gt;+ findeAlle() : List&amp;lt;Reservierung&amp;gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl24">
+          <mxGeometry x="0" y="40" width="420" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl26" value="&lt;b&gt;InMemoryReservierungDao&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1100" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl27" value="- daten : Map&amp;lt;Integer, Reservierung&amp;gt;&lt;br&gt;- naechsteId : int" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl26">
+          <mxGeometry x="0" y="26" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl28" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl26">
+          <mxGeometry x="0" y="70" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl29" value="…implementiert alle Methoden" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl26">
+          <mxGeometry x="0" y="78" width="260" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl30" value="&lt;b&gt;JdbcReservierungDao&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1100" width="250" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl31" value="- verbindung : Connection" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl30">
+          <mxGeometry x="0" y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl32" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl30">
+          <mxGeometry x="0" y="52" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl33" value="…implementiert alle Methoden" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl30">
+          <mxGeometry x="0" y="60" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl34" value="«vorhanden»&lt;br&gt;&lt;b&gt;DaoFactory&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="820" width="330" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl35" value="+ erzeugeReservierungDao() : ReservierungDao  «neu»" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl34">
+          <mxGeometry x="0" y="40" width="330" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl36" value="«vorhanden»&lt;br&gt;&lt;b&gt;Fassade&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="330" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl37" value="+ findeAsset(inventarnr : String) : Ausleihbar&lt;br&gt;+ findeMitarbeiter(personalnr : String) : Mitarbeiter" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl36">
+          <mxGeometry x="0" y="40" width="330" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl38" value="«schnittstelle.rest»&lt;br&gt;&lt;b&gt;ReservierungHandler&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1080" width="440" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl39" value="- service : ReservierungService" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl38">
+          <mxGeometry x="0" y="40" width="440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl40" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="Kl38">
+          <mxGeometry x="0" y="66" width="440" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl41" value="+ handle(ex : HttpExchange) : void&lt;br&gt;POST /api/reservierungen&lt;br&gt;GET /api/reservierungen?inventarnr=…&lt;br&gt;PATCH /api/reservierungen/{id} (stornieren | abholen)&lt;br&gt;GET /api/ausgabeliste?tag=JJJJ-MM-TT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;" vertex="1" parent="Kl38">
+          <mxGeometry x="0" y="74" width="440" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl42" value="reserviert von" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl8" target="Kl2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl43" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl42">
+          <mxGeometry x="-0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl44" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl42">
+          <mxGeometry x="0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl45" value="betrifft" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl8" target="Kl6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl46" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl45">
+          <mxGeometry x="-0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl47" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl45">
+          <mxGeometry x="0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl48" value="" style="startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl8" target="Kl12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl49" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl48">
+          <mxGeometry x="-0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl50" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="Kl48">
+          <mxGeometry x="0.85" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Kl51" value="" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl8" target="Kl16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl52" value="nutzt" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl20" target="Kl24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl53" value="nutzt" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl20" target="Kl36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl54" value="«erzeugt»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl20" target="Kl8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl55" value="" style="endArrow=block;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl26" target="Kl24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl56" value="" style="endArrow=block;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl30" target="Kl24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl57" value="«erzeugt»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl34" target="Kl24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl58" value="nutzt" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Kl38" target="Kl20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl59" value="&lt;b&gt;Fehlerarten (Woche 7):&lt;/b&gt;&lt;br&gt;ungültige Eingabe (z. B. &amp;gt; 14 Tage, &amp;gt; 60 Tage Vorlauf) → IllegalArgumentException → 400&lt;br&gt;Zustand passt nicht (Gerät belegt, schon 2 aktiv, schon abgeholt) → IllegalStateException → 409&lt;br&gt;nicht gefunden → 404" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="960" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl60" value="&lt;b&gt;Keine&lt;/b&gt; Methode loeschen() – Reservierungen bleiben erhalten (Kundenwunsch).&lt;br&gt;uhr: Clock macht „heute“ testbar (Clock.fixed im Test)." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1100" width="400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Kl61" value="Datenschutz: nur Personalnummer, Name, Abteilung werden gespeichert." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="230" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Zustandsdiagramm" id="Zustan">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Zu1" value="&lt;b&gt;Zustandsdiagramm – Reservierung&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu2" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="255" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu3" value="OFFEN" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu4" value="ABGEHOLT" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu5" value="STORNIERT" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu6" value="VERFALLEN" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="380" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu7" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="255" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu8" value="reservieren()&lt;br&gt;[Regeln erfüllt]" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;" edge="1" parent="1" source="Zu2" target="Zu3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu9" value="abholen()&lt;br&gt;[heute ∈ Zeitraum]" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Zu3" target="Zu4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu10" value="stornieren()" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;" edge="1" parent="1" source="Zu3" target="Zu5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu11" value="[nicht abgeholt bis&lt;br&gt;Tag nach Beginn]" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Zu3" target="Zu6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu12" value="" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Zu4" target="Zu7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu13" value="" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Zu5" target="Zu7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu14" value="" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=11;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="Zu6" target="Zu7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu15" value="Nur OFFEN zählt als „aktiv“: belegt das Gerät und zählt zur Grenze von 2 Reservierungen je Mitarbeiter:in.&lt;br&gt;&lt;br&gt;Nicht erlaubt (→ 409):&lt;br&gt;• ABGEHOLT / STORNIERT / VERFALLEN → jeder andere Zustand&lt;br&gt;• erneutes Abholen oder Stornieren" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="300" y="480" width="420" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Zu16" value="Endzustände werden nicht gelöscht – die Reservierung bleibt zur Nachvollziehbarkeit gespeichert." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;verticalAlign=top;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="380" width="260" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
